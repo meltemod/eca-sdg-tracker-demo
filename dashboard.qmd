@@ -4,7 +4,7 @@ format:
   dashboard:
     nav-buttons:
       - icon: github
-        href: https://github.com/meltemod/eca-sdg-tracker-clean
+        href: https://github.com/meltemod/eca-sdg-tracker-demo
 ---
 
 ```{r}
@@ -382,7 +382,7 @@ These values look unusual. They are what WDI reports. The dashboard keeps them a
 
 ::: {.card title="Reproduce this dashboard"}
 
-The code is at [github.com/meltemod/eca-sdg-tracker-clean](https://github.com/meltemod/eca-sdg-tracker-clean). It uses R 4.6 and Quarto. Run these commands from the project folder.
+The code is at [github.com/meltemod/eca-sdg-tracker-demo](https://github.com/meltemod/eca-sdg-tracker-demo). It uses R 4.6 and Quarto. Run these commands from the project folder.
 
 ```bash
 Rscript scripts/00-setup.R
