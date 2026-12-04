@@ -21,6 +21,6 @@ license: MIT
 # to a release, not to the day the directory was created, so it is left unset
 # rather than stamped with a date that would quietly become a lie.
 #
-repository-code: "https://github.com/meltemod/eca-sdg-tracker"
+repository-code: "https://github.com/meltemod/eca-sdg-tracker-clean"
 # date-released: YYYY-MM-DD
 # doi: 10.5281/zenodo.XXXXXXX
