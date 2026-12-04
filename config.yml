@@ -1,0 +1,179 @@
+# Shared settings, read by BOTH R (yaml::read_yaml) and Python
+# (yaml.safe_load). Single source of truth, so values cannot drift between
+# the two languages.
+#
+#   R      : cfg <- yaml::read_yaml("config.yml"); cfg$paths$raw
+#   Python : cfg = yaml.safe_load(open("config.yml")); cfg["paths"]["raw"]
+#
+# Put anything both languages need here. Secrets do NOT belong in this file —
+# it is committed. Those go in .env, which is gitignored.
+
+project:
+  name: "ECA SDG Development Tracker"
+
+paths:
+  raw: "data/raw"
+  interim: "data/interim"
+  processed: "data/processed"
+  outputs: "outputs"
+
+period:
+  start_year: 2010
+  end_year: 2024
+
+region:
+  name: "Europe & Central Asia"
+  countries:
+    - Albania
+    - Armenia
+    - Azerbaijan
+    - Belarus
+    - Bosnia and Herzegovina
+    - Georgia
+    - Kazakhstan
+    - Kosovo
+    - Kyrgyz Republic
+    - Moldova
+    - Montenegro
+    - North Macedonia
+    - Serbia
+    - Tajikistan
+    - Turkiye
+    - Turkmenistan
+    - Ukraine
+    - Uzbekistan
+
+# better: which direction counts as progress (higher, lower, or target,
+# meaning closer to the target).
+indicators:
+  - code: SH.STA.MMRT
+    name: Maternal mortality ratio
+    short_name: Maternal mortality
+    sdg: 3
+    unit: per 100K live births
+    target_2030: 70
+    better: lower
+  - code: SH.DYN.MORT
+    name: Under-5 mortality rate
+    short_name: Under-5 mortality
+    sdg: 3
+    unit: per 1,000 live births
+    target_2030: 25
+    better: lower
+  - code: SE.PRM.CMPT.ZS
+    name: Primary completion rate
+    short_name: Primary completion
+    sdg: 4
+    unit: "%"
+    target_2030: 100
+    better: higher
+    # WDI reports a gross rate, which can pass 100. Cap at 100 when checking
+    # the target and in the exploratory clustering. The data keep the reported value.
+    cap_for_target: 100
+  - code: SE.ENR.PRIM.FM.ZS
+    name: Gender parity index (primary enrollment)
+    short_name: Gender parity, primary
+    sdg: 4
+    unit: ratio
+    target_2030: 1.0
+    better: target
+    # UNESCO treats a GPI from 0.97 to 1.03 as gender parity.
+    target_band: [0.97, 1.03]
+  - code: SG.GEN.PARL.ZS
+    name: Women in parliament
+    short_name: Women in parliament
+    sdg: 5
+    unit: "%"
+    target_2030: 50
+    better: higher
+  - code: SP.ADO.TFRT
+    name: Adolescent fertility rate
+    short_name: Adolescent fertility
+    sdg: 5
+    unit: per 1,000 women 15-19
+    target_2030: null
+    better: lower
+  - code: NY.GDP.PCAP.KD.ZG
+    name: GDP per capita growth
+    short_name: GDP per capita growth
+    sdg: 8
+    unit: annual %
+    target_2030: null
+    better: higher
+    # A growth rate already measures change. A trend in it is not progress,
+    # so the script skips the trend, the projection and the risk flags.
+    analyze_trend: false
+  - code: SL.UEM.1524.ZS
+    name: Youth unemployment rate
+    short_name: Youth unemployment
+    sdg: 8
+    unit: "% of labor force 15-24"
+    target_2030: null
+    better: lower
+  - code: SI.POV.GINI
+    name: Gini index
+    short_name: Gini index
+    sdg: 10
+    unit: index (0-100)
+    target_2030: null
+    better: lower
+  - code: SI.DST.FRST.20
+    name: Income share held by lowest 20%
+    short_name: Income share, lowest 20%
+    sdg: 10
+    unit: "%"
+    target_2030: null
+    better: higher
+
+# Values that look odd but are what WDI reports. Script 02 keeps them and adds
+# the note to the data. The dashboard lists them in the methodology tab.
+value_notes:
+  - iso3c: XKX
+    indicator: SI.POV.GINI
+    years: [2018, 2020, 2021]
+    note: "Gini rises from 44.6 in 2018 to 57.4 in 2020, then falls to 49.4 in 2021. Values kept as reported by WDI."
+  - iso3c: MDA
+    indicator: SL.UEM.1524.ZS
+    years: [2021]
+    note: "Youth unemployment of 1.8% is far below other years and other countries. Value kept as reported by WDI."
+  - iso3c: BIH
+    indicator: SL.UEM.1524.ZS
+    years: [2012, 2014, 2015]
+    note: "Youth unemployment above 64% is the highest in the region. Values kept as reported by WDI."
+
+# Rules for scripts/03-analysis.R.
+analysis:
+  projection_year: 2030
+  # A trend needs at least this many years with a value.
+  min_points_trend: 5
+  # The trend line is a weighted least squares fit. A year's weight halves for
+  # every this many years before the last year with a value, so recent years
+  # count more. The projection starts at the last reported value and follows
+  # the slope of this line.
+  trend_half_life_years: 5
+  # Pace: compare the trend in the last N years of data with the trend before.
+  # Each part needs at least 3 years with a value.
+  recent_window_years: 5
+  # Every trend check runs twice: on all years, and without these years.
+  covid_years: [2020, 2021]
+  # Disparity: compare the spread between countries at the start and at the
+  # end. Each country's start value is its first value in the first N years of
+  # the period. Its end value is its last value in the last N years of data.
+  disparity_window_years: 3
+  # Settings for the exploratory clustering in scripts/eda/clusters.R. The
+  # analysis and the dashboard do not use it. The script explains why.
+  clustering:
+    seed: 2030
+    nstart: 50
+    k_range: [2, 6]
+    # Countries missing more than this share of the indicators are left out.
+    max_missing_share_country: 0.3
+    # One year of GDP growth swings too much to describe a country's profile,
+    # e.g., Ukraine in 2022.
+    exclude_indicators: [NY.GDP.PCAP.KD.ZG]
+    # The chart of the groups plots the latest values of these two indicators.
+    # Of all pairs of clustering indicators, this pair separates the two
+    # groups most clearly (mean silhouette width 0.57 on the two, with no
+    # country closer to the other group).
+    chart_x: SP.ADO.TFRT
+    chart_y: SL.UEM.1524.ZS

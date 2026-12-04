@@ -1,0 +1,398 @@
+---
+title: "ECA SDG Development Tracker"
+format:
+  dashboard:
+    nav-buttons:
+      - icon: github
+        href: https://github.com/meltemod/eca-sdg-tracker
+---
+
+```{r}
+#| label: setup
+#| include: false
+# The dashboard reads data/processed/, outputs/tables/ and one file in
+# outputs/eda/, never data/raw/.
+source(here::here("R", "widgets.R"))
+d <- load_tracker_data()
+a <- d$analysis
+dv <- default_version
+other_version <- setdiff(version_levels, dv)
+acfg <- d$cfg$analysis
+
+# Value boxes
+with_target <- a |> filter(trend_version == dv, !is.na(target))
+n_met <- sum(with_target$status %in% c("Target met", "Target met, moving away"))
+n_with_data <- sum(with_target$status != "No data")
+# Counts by status, for the note in the methods tab.
+n_status <- \(st) sum(with_target$status %in% st)
+flags_dv <- d$risk_flags |> filter(trend_version == dv)
+n_widening <- sum(d$disparity$gap_between_countries == "Widening")
+
+# Key takeaways, from the trend without the COVID years
+# Lowercase the first letter, except for names such as "Gini index" and "GDP".
+lower_first <- \(x) if_else(str_detect(x, "^(Gini|GDP)"), x,
+                             paste0(str_to_lower(str_sub(x, 1, 1)), str_sub(x, 2)))
+top_countries <- flags_dv |>
+  summarise(n = n(), what = str_flatten_comma(unique(lower_first(indicator_name)), last = " and "), .by = country) |>
+  arrange(desc(n), country) |>
+  slice_head(n = 3)
+moving_away <- a |>
+  filter(trend_version == dv, status == "Target met, moving away") |>
+  summarise(who = str_flatten_comma(country, last = " and "), .by = indicator_name) |>
+  mutate(text = str_glue("{indicator_name}: {who}.")) |>
+  pull(text)
+list_by_flag <- \(f) flags_dv |>
+  filter(flag == f) |>
+  summarise(who = str_flatten_comma(country, last = " and "), .by = indicator_name) |>
+  mutate(text = str_glue("{indicator_name}: {who}.")) |>
+  pull(text)
+most_improved <- a |>
+  filter(trend_version == dv, !is.na(improvement_per_year)) |>
+  mutate(spread = sd(latest_value, na.rm = TRUE), .by = indicator_code) |>
+  mutate(std_improvement = improvement_per_year / spread) |>
+  slice_max(std_improvement, n = 5) |>
+  left_join(select(d$indicators, indicator_code, short), by = "indicator_code") |>
+  mutate(text = str_glue("{country}, {lower_first(as.character(short))}: ",
+                         "{if_else(slope > 0, 'up', 'down')} {fmt_value(abs(slope), unit)} a year ",
+                         "({unit})."))
+widening <- d$disparity |> filter(gap_between_countries == "Widening") |>
+  pull(indicator_name) |> lower_first()
+
+bullets <- \(x) paste0("- ", x, collapse = "\n")
+covid_text <- str_flatten(covid_years, " and ")
+n_years <- d$cfg$period$end_year - d$cfg$period$start_year + 1
+
+# Examples for the methods text, chosen from the data so that they stay true
+# after a new download.
+# 1. Target met, moving away: the pair whose line moves furthest from its
+#    latest value by 2030.
+away_example <- a |>
+  filter(trend_version == dv, status == "Target met, moving away") |>
+  slice_max(abs(projected_2030 - latest_value), n = 1, with_ties = FALSE)
+away_text <- if (nrow(away_example) == 0) "" else with(away_example, str_glue(
+  "An example is {country}'s {lower_first(indicator_name)}. ",
+  "Its latest value of {fmt_value(latest_value, unit)} meets the target, but without {covid_text} ",
+  "its line {if_else(projected_2030 < latest_value, 'falls', 'rises')} to ",
+  "{fmt_value(projected_2030, unit, precise = TRUE)} by {acfg$projection_year}. "))
+# 2. A COVID spike: the largest rise in the COVID years above both the year
+#    before and the year after, relative to the higher of the two.
+covid_spike <- d$clean |>
+  filter(!is.na(value)) |>
+  semi_join(filter(d$indicators, analyze_trend), by = "indicator_code") |>
+  arrange(year) |>
+  filter(any(year %in% covid_years), any(year < min(covid_years)),
+         any(year > max(covid_years)), .by = c(country, indicator_code)) |>
+  summarise(peak = max(value[year %in% covid_years]),
+            peak_year = year[year %in% covid_years][which.max(value[year %in% covid_years])],
+            before = last(value[year < min(covid_years)]),
+            before_year = last(year[year < min(covid_years)]),
+            after = first(value[year > max(covid_years)]),
+            after_year = first(year[year > max(covid_years)]),
+            .by = c(country, indicator_code)) |>
+  mutate(rise = (peak - pmax(before, after)) / abs(pmax(before, after))) |>
+  filter(rise > 0) |>
+  slice_max(rise, n = 1, with_ties = FALSE) |>
+  left_join(select(d$indicators, indicator_code, name), by = "indicator_code")
+# Three significant digits, without trailing zeros, e.g., 3 or 57.4.
+num3 <- \(x) as.character(signif(x, 3))
+covid_example <- if (nrow(covid_spike) == 0) "" else with(covid_spike, str_glue(
+  "An example is {country}'s {lower_first(name)}. It was {num3(before)} in {before_year}, ",
+  "rose to {num3(peak)} in {peak_year} and was {num3(after)} in {after_year}. "))
+# 3. The k-means groups in scripts/eda/clusters.R.
+k_file <- here::here(d$cfg$paths$outputs, "eda", "cluster_k_selection.csv")
+k_best <- if (file.exists(k_file)) {
+  read_csv(k_file, show_col_types = FALSE) |> filter(chosen)
+} else {
+  tibble(k = NA_integer_, mean_silhouette = NA_real_)
+}
+silhouette_text <- if (is.na(k_best$k[1])) {
+  "First, the groups are not well separated. "
+} else {
+  str_glue("First, the best split, into {k_best$k[1]} groups, has a mean silhouette width of only ",
+           "{round(k_best$mean_silhouette[1], 2)} on a scale from -1 to 1. ")
+}
+```
+
+# Regional overview {scrolling="true"}
+
+## Row {height="150px"}
+
+```{r}
+#| content: valuebox
+#| title: "Country and indicator pairs that met their 2030 target"
+list(icon = "check2-circle", color = "success",
+     value = as.character(str_glue("{n_met} of {n_with_data}")))
+```
+
+```{r}
+#| content: valuebox
+#| title: !expr str_glue("Risk flags, trend without {covid_text}")
+list(icon = "exclamation-triangle", color = "warning", value = as.character(nrow(flags_dv)))
+```
+
+```{r}
+#| content: valuebox
+#| title: "Indicators where the gap between countries grew"
+list(icon = "arrows-expand", color = "danger",
+     value = as.character(str_glue("{n_widening} of {nrow(d$disparity)}")))
+```
+
+## Row {height="720px"}
+
+### Column {width="66%"}
+
+```{r}
+#| title: Where each country stands on its latest value
+widget_heatmap(d) |> min_width(520, mobile_px = 640, hint = TRUE)
+```
+
+### Column {width="34%"}
+
+::: {.card title="Key takeaways"}
+
+The heatmap shows the latest reported values. The latest values do not depend on a trend, so the heatmap has no trend buttons.
+
+The points below on risk flags and progress use the trend without `r covid_text`. To compare them with the trend with all years, use the buttons on the status chart below and on the trend charts.
+
+**Countries with the most risk flags**
+
+`r bullets(str_glue("{top_countries$country}: {top_countries$n} flags, on {top_countries$what}."))`
+
+**Off track: not improving and below the 2030 target**
+
+`r bullets(list_by_flag("Off track"))`
+
+**Improving too slowly: improving, but the straight line misses the 2030 target**
+
+`r bullets(list_by_flag("Improving too slowly"))`
+
+**Target met, moving away: the latest value meets the target, but the straight line does not in `r acfg$projection_year`. Not counted as a risk flag.**
+
+`r bullets(moving_away)`
+
+**Fastest progress, compared with the spread between countries**
+
+`r bullets(most_improved$text)`
+
+**The gap between countries grew** for `r str_flatten_comma(widening, last = " and ")`.
+
+:::
+
+## Row {height="680px"}
+
+```{r}
+#| title: Progress toward the 2030 targets
+widget_status(d) |> min_width(440, mobile_px = 800, hint = TRUE)
+```
+
+```{r}
+#| title: Latest values across the region
+d$regional_summary |>
+  transmute(
+    Indicator = indicator_name, Unit = unit, Countries = n_countries,
+    Median = fmt_value(median, unit),
+    Lowest = str_glue("{fmt_value(min, unit)} ({country_min})"),
+    Highest = str_glue("{fmt_value(max, unit)} ({country_max})"),
+    `Latest years` = if_else(latest_year_min == latest_year_max,
+                             as.character(latest_year_max),
+                             str_glue("{latest_year_min} to {latest_year_max}"))
+  ) |>
+  knitr::kable()
+```
+
+# Country profiles {scrolling="true"}
+
+## Row {height="950px"}
+
+```{r}
+#| title: Country profile. Choose a country from the list.
+widget_profile(d) |> min_width(760, mobile_px = 950, hint = TRUE)
+```
+
+# Trend and foresight {scrolling="true"}
+
+## Row {height="290px"}
+
+```{r}
+#| include: false
+tgt <- d$indicators |>
+  mutate(text = target_text(target, better, unit, band_low, band_high),
+         short = as.character(short))
+with_tgt <- tgt |> filter(!is.na(target))
+no_tgt <- tgt |> filter(is.na(target)) |>
+  mutate(text = if_else(analyze_trend, short, str_glue("{short}: no trend and no projection, because a growth rate already measures change")))
+```
+
+::: {.card title="Which indicators have a 2030 target"}
+
+:::: {style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;"}
+
+::::: {}
+**`r nrow(with_tgt)` indicators have a 2030 target.** The line color shows the 2030 status, and the table below lists the risk flags.
+
+`r bullets(str_glue("{with_tgt$short}: {with_tgt$text}"))`
+:::::
+
+::::: {}
+**`r nrow(no_tgt)` indicators have no 2030 target.** The charts show the values, the trend and the straight line projection, but no status or risk flag.
+
+`r bullets(no_tgt$text)`
+:::::
+
+::::
+
+:::
+
+## Row {.tabset}
+
+```{r}
+#| results: asis
+for (code in d$indicators$indicator_code) {
+  short <- as.character(d$indicators$short[d$indicators$indicator_code == code])
+  child <- c("```{r}", str_glue("#| title: {short}"),
+             str_glue("widget_trend(d, '{code}') |> min_width(0, mobile_px = 820)"), "```", "")
+  cat(knitr::knit_child(text = child, envir = environment(), quiet = TRUE), sep = "\n")
+}
+```
+
+## Row {height="560px"}
+
+```{r}
+#| title: Status and risk flags under both trend versions
+flag_table(d)
+```
+
+## Row {height="480px"}
+
+```{r}
+#| title: Gap between countries, start and end of the period
+d$disparity |>
+  left_join(select(d$indicators, indicator_code, unit), by = "indicator_code") |>
+  transmute(
+    Indicator = indicator_name, Countries = n_countries,
+    `Spread at start` = fmt_value(sd_start, unit),
+    `Spread at end` = fmt_value(sd_end, unit),
+    `Change` = scales::percent(sd_change_pct / 100, accuracy = 1),
+    Gap = gap_between_countries
+  ) |>
+  knitr::kable()
+```
+
+# Methodology and data {scrolling="true"}
+
+## Row
+
+::: {.card title="Data"}
+
+All data come from the World Bank World Development Indicators (WDI). The script `scripts/01-fetch-data.R` downloaded them through the World Bank API on `r d$access_date`. The World Bank last updated these series on `r max(d$clean$last_updated, na.rm = TRUE)`.
+
+The dashboard covers `r nrow(d$countries)` countries from `r d$cfg$period$start_year` to `r d$cfg$period$end_year`. The countries are the ones covered by the UN Development Coordination Office for Europe and Central Asia. Kosovo has no ISO country code, so the dashboard uses the World Bank code XKX.
+
+Missing values stay missing. No value is filled in or estimated. The latest value of an indicator can come from a different year in each country.
+
+These indicators are modeled estimates, as their WDI names say:
+
+`r bullets(d$clean |> distinct(indicator_name, indicator_wdi_name) |> filter(str_detect(indicator_wdi_name, regex("modeled", ignore_case = TRUE))) |> mutate(t = str_glue("{indicator_name}: {indicator_wdi_name}.")) |> pull(t))`
+
+:::
+
+## Row
+
+::: {.card title="Indicators and targets"}
+
+```{r}
+d$indicators |>
+  transmute(
+    SDG = sdg,
+    Indicator = name,
+    `WDI code` = str_glue("[{indicator_code}](https://data.worldbank.org/indicator/{indicator_code})"),
+    Unit = unit,
+    Progress = case_when(better == "higher" ~ "Higher is better",
+                         better == "lower" ~ "Lower is better",
+                         better == "target" ~ "Closer to the target is better"),
+    `2030 target` = case_when(
+      !is.na(band_low) ~ str_glue("{target} (met from {band_low} to {band_high})"),
+      !is.na(cap) ~ str_glue("{target} (values capped at {cap})"),
+      !is.na(target) ~ as.character(target),
+      TRUE ~ "No target"
+    )
+  ) |>
+  knitr::kable()
+```
+
+The targets for maternal mortality (70) and under 5 mortality (25) are the global SDG targets 3.1 and 3.2. The targets for primary completion, gender parity and women in parliament are choices made for this project, based on SDG targets 4.1, 4.5 and 5.5. Primary completion is a gross rate, so it can pass 100. For the target check, values above 100 count as 100.
+
+:::
+
+## Row
+
+::: {.card title="Methods"}
+
+**Status.** A country has met the target if its latest value meets it. The dashboard also projects the value to `r acfg$projection_year`. The projection starts at the last reported value and follows the slope of the trend line. A country whose latest value meets the target but whose projection does not is marked "target met, moving away". `r away_text`This status is not a risk flag, because the target is met now. If the latest value does not meet the target, the country is on track if the projection reaches the target. It is improving too slowly if it is improving but the line misses the target. It is off track if it is not improving. In the version without `r covid_text`, the line often starts at the 2019 value, while the status uses the latest value of all years.
+
+**How the counts add up.** In the trend without `r covid_text`, the `r n_distinct(with_target$indicator_code)` indicators with a target give `r nrow(with_target)` country and indicator pairs. `r n_status('No data')` have no data, which leaves `r n_with_data`. Of these, `r n_status('Target met')` have met the target and `r n_status('Target met, moving away')` have met it but are moving away, so `r n_met` have met it. `r n_status('Improving too slowly')` are improving too slowly and `r n_status('Off track')` are off track, which gives the `r nrow(flags_dv)` risk flags. The other `r n_status(c('On track', 'Too few years for a trend'))` have no flag. `r n_status('On track')` are on track, and `r n_status('Too few years for a trend')` `r if (n_status('Too few years for a trend') == 1) 'has' else 'have'` too few years for a trend.
+
+**Trend.** The trend is a straight line fitted to every year with a value. Recent years count more. A year's weight halves for every `r acfg$trend_half_life_years` years before the last year with a value, so the last year has a weight of 1 and the year `r acfg$trend_half_life_years` years earlier has a weight of 0.5. The method is weighted least squares. A trend needs at least `r acfg$min_points_trend` years with a value. The pace compares the trend over the last `r acfg$recent_window_years` years of data with the trend before them. Each part needs at least 3 years.
+
+**Two trend versions.** Every trend check runs twice. One version uses all years. The other leaves out `r covid_text`, because COVID values move some lines a lot. `r covid_example`The latest value always uses all years.
+
+**Gap between countries.** The spread is the standard deviation between countries. Each country's start value is its first value in the first `r acfg$disparity_window_years` years of the period. Its end value is its last value in the last `r acfg$disparity_window_years` years of data. Only countries with both values count.
+
+**Groups of countries.** As the analysis plan asks, we grouped the countries with k-means on their latest values. The results give only weak evidence for groups, so the dashboard does not show them. `r silhouette_text`Second, the groups mostly follow geography, with Central Asia, Azerbaijan and Moldova in one group and the other countries in the other. Third, the indicator that separates them most is youth unemployment, and a low rate in Central Asia can come from informal work and low labor force participation, not from good jobs. The exploratory analysis is in `scripts/eda/clusters.R` in the code repository.
+
+**GDP per capita growth.** A growth rate already measures change. A trend in it does not show progress, so it has no trend, projection or risk flag.
+
+:::
+
+## Row
+
+::: {.card title="Limits of the projections"}
+
+A straight line projection assumes that the recent trend continues at the same pace from the last reported value. It is not a forecast. It does not account for policy changes, shocks or limits such as a value that cannot fall below 0.
+
+A trend based on few years, or on years with large jumps, is less reliable. Compare the two trend versions to see how much the COVID years change a result.
+
+The regional median in the country profiles uses the countries with a value in each year. The set of countries can change from year to year, which can move the median.
+
+:::
+
+## Row
+
+```{r}
+#| title: !expr str_glue("Years with a value, of {n_years}, by country and indicator")
+d$missingness |>
+  left_join(select(d$indicators, indicator_code, short), by = "indicator_code") |>
+  select(Country = country, short, years_with_value) |>
+  pivot_wider(names_from = short, values_from = years_with_value) |>
+  select(Country, all_of(levels(d$indicators$short))) |>
+  knitr::kable()
+```
+
+## Row
+
+::: {.card title="Values to read with care"}
+
+These values look unusual. They are what WDI reports. The dashboard keeps them as they are.
+
+`r bullets(map_chr(d$cfg$value_notes, \(x) str_glue("{d$countries$country[d$countries$iso3c == x$iso3c]}, {d$indicators$name[d$indicators$indicator_code == x$indicator]} ({str_flatten_comma(x$years, last = ' and ')}). {x$note}")))`
+
+:::
+
+## Row
+
+::: {.card title="Reproduce this dashboard"}
+
+The code is at [github.com/meltemod/eca-sdg-tracker](https://github.com/meltemod/eca-sdg-tracker). It uses R 4.6 and Quarto. Run these commands from the project folder.
+
+```bash
+Rscript scripts/00-setup.R
+Rscript scripts/01-fetch-data.R
+Rscript scripts/02-clean.R
+Rscript scripts/03-analysis.R
+Rscript scripts/04-figures.R
+quarto render
+```
+
+All countries, indicators, targets and thresholds are in `config.yml`. The code is under the MIT License.
+
+:::

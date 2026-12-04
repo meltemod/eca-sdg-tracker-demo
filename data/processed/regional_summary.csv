@@ -1,0 +1,11 @@
+indicator_code,indicator_name,sdg,unit,n_countries,mean,median,min,country_min,max,country_max,latest_year_min,latest_year_max
+SH.DYN.MORT,Under-5 mortality rate,3,"per 1,000 live births",18,11.916666666666666,9.3,2.3,Belarus,39,Turkmenistan,2024,2024
+SH.STA.MMRT,Maternal mortality ratio,3,per 100K live births,17,13.941176470588236,14,1,Belarus,42,Kyrgyz Republic,2023,2023
+SE.ENR.PRIM.FM.ZS,Gender parity index (primary enrollment),4,ratio,16,0.999570623040199,1.001239985227587,0.979889988899231,Uzbekistan,1.02121996879578,Ukraine,2014,2021
+SE.PRM.CMPT.ZS,Primary completion rate,4,%,17,98.53849538928102,97.6889871949039,90.6154174804688,Turkiye,108.061881105591,Moldova,2017,2024
+SG.GEN.PARL.ZS,Women in parliament,5,%,17,28.55872170031425,26.984126984127,19.047619047619,Bosnia and Herzegovina,40.8163265306122,Moldova,2024,2024
+SP.ADO.TFRT,Adolescent fertility rate,5,"per 1,000 women 15-19",18,17.9905,12.9665,7.707,Kosovo,39.436,Tajikistan,2024,2024
+NY.GDP.PCAP.KD.ZG,GDP per capita growth,8,annual %,18,4.824494146745727,4.171966087344235,2.58624390238423,Moldova,10.3656494300073,Kosovo,2024,2024
+SL.UEM.1524.ZS,Youth unemployment rate,8,% of labor force 15-24,17,17.32,16.287,3.816,Kazakhstan,29.863,Georgia,2021,2024
+SI.DST.FRST.20,Income share held by lowest 20%,10,%,16,7.85625,7.75,4.5,Kosovo,10.3,Belarus,2019,2024
+SI.POV.GINI,Gini index,10,index (0-100),16,31.7375,31.549999999999997,24.4,Belarus,43.7,Turkiye,2019,2024

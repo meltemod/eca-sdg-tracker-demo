@@ -1,0 +1,55 @@
+trend_version,country,iso3c,indicator_name,indicator_code,sdg,flag,detail,latest_year,latest_value,target,status
+All years,Albania,ALB,Women in parliament,SG.GEN.PARL.ZS,5,Improving too slowly,"Improving, but the straight line is at 45.8 in 2030, against a target of 50.",2024,35.7142857142857,50,Improving too slowly
+All years,Armenia,ARM,Primary completion rate,SE.PRM.CMPT.ZS,4,Improving too slowly,"Improving, but the straight line is at 99.97 in 2030, against a target of 100.",2024,98.213668887244,100,Improving too slowly
+All years,Azerbaijan,AZE,Primary completion rate,SE.PRM.CMPT.ZS,4,Improving too slowly,"Improving, but the straight line is at 97.3 in 2030, against a target of 100.",2024,97.2039767305857,100,Improving too slowly
+All years,Azerbaijan,AZE,Women in parliament,SG.GEN.PARL.ZS,5,Improving too slowly,"Improving, but the straight line is at 22.9 in 2030, against a target of 50.",2024,20.8,50,Improving too slowly
+All years,Belarus,BLR,Primary completion rate,SE.PRM.CMPT.ZS,4,Off track,Not improving and the 2030 target is not met.,2024,95.772858453021,100,Off track
+All years,Belarus,BLR,Women in parliament,SG.GEN.PARL.ZS,5,Improving too slowly,"Improving, but the straight line is at 38.3 in 2030, against a target of 50.",2024,33.6363636363636,50,Improving too slowly
+All years,Bosnia and Herzegovina,BIH,Women in parliament,SG.GEN.PARL.ZS,5,Off track,Not improving and the 2030 target is not met.,2024,19.047619047619,50,Off track
+All years,Georgia,GEO,Women in parliament,SG.GEN.PARL.ZS,5,Improving too slowly,"Improving, but the straight line is at 28.4 in 2030, against a target of 50.",2024,22.6666666666667,50,Improving too slowly
+All years,Kazakhstan,KAZ,Primary completion rate,SE.PRM.CMPT.ZS,4,Improving too slowly,"Improving, but the straight line is at 95.3 in 2030, against a target of 100.",2024,94.4040134083406,100,Improving too slowly
+All years,Kazakhstan,KAZ,Women in parliament,SG.GEN.PARL.ZS,5,Off track,Not improving and the 2030 target is not met.,2024,19.3877551020408,50,Off track
+All years,Kyrgyz Republic,KGZ,Primary completion rate,SE.PRM.CMPT.ZS,4,Improving too slowly,"Improving, but the straight line is at 98.5 in 2030, against a target of 100.",2024,98.275850701198,100,Improving too slowly
+All years,Kyrgyz Republic,KGZ,Women in parliament,SG.GEN.PARL.ZS,5,Off track,Not improving and the 2030 target is not met.,2024,21.1111111111111,50,Off track
+All years,Montenegro,MNE,Women in parliament,SG.GEN.PARL.ZS,5,Improving too slowly,"Improving, but the straight line is at 32.0 in 2030, against a target of 50.",2024,27.1604938271605,50,Improving too slowly
+All years,North Macedonia,MKD,Primary completion rate,SE.PRM.CMPT.ZS,4,Off track,Not improving and the 2030 target is not met.,2023,95.7642974853516,100,Off track
+All years,North Macedonia,MKD,Women in parliament,SG.GEN.PARL.ZS,5,Improving too slowly,"Improving, but the straight line is at 43.8 in 2030, against a target of 50.",2024,39.1666666666667,50,Improving too slowly
+All years,Serbia,SRB,Primary completion rate,SE.PRM.CMPT.ZS,4,Off track,Not improving and the 2030 target is not met.,2022,96.0487213134766,100,Off track
+All years,Serbia,SRB,Women in parliament,SG.GEN.PARL.ZS,5,Improving too slowly,"Improving, but the straight line is at 41.9 in 2030, against a target of 50.",2024,38,50,Improving too slowly
+All years,Tajikistan,TJK,Primary completion rate,SE.PRM.CMPT.ZS,4,Off track,Not improving and the 2030 target is not met.,2017,91.5831604003906,100,Off track
+All years,Tajikistan,TJK,Women in parliament,SG.GEN.PARL.ZS,5,Improving too slowly,"Improving, but the straight line is at 32.0 in 2030, against a target of 50.",2024,26.984126984127,50,Improving too slowly
+All years,Turkiye,TUR,Primary completion rate,SE.PRM.CMPT.ZS,4,Off track,Not improving and the 2030 target is not met.,2023,90.6154174804688,100,Off track
+All years,Turkiye,TUR,Women in parliament,SG.GEN.PARL.ZS,5,Improving too slowly,"Improving, but the straight line is at 23.1 in 2030, against a target of 50.",2024,19.8664440734558,50,Improving too slowly
+All years,Turkmenistan,TKM,Under-5 mortality rate,SH.DYN.MORT,3,Improving too slowly,"Improving, but the straight line is at 36.9 in 2030, against a target of 25.",2024,39,25,Improving too slowly
+All years,Turkmenistan,TKM,Women in parliament,SG.GEN.PARL.ZS,5,Improving too slowly,"Improving, but the straight line is at 28.4 in 2030, against a target of 50.",2024,25.6,50,Improving too slowly
+All years,Ukraine,UKR,Primary completion rate,SE.PRM.CMPT.ZS,4,Off track,Not improving and the 2030 target is not met.,2024,94.5724487304688,100,Off track
+All years,Ukraine,UKR,Women in parliament,SG.GEN.PARL.ZS,5,Improving too slowly,"Improving, but the straight line is at 27.7 in 2030, against a target of 50.",2024,21.0918114143921,50,Improving too slowly
+All years,Uzbekistan,UZB,Primary completion rate,SE.PRM.CMPT.ZS,4,Improving too slowly,"Improving, but the straight line is at 98.7 in 2030, against a target of 100.",2024,97.6889871949039,100,Improving too slowly
+All years,Uzbekistan,UZB,Women in parliament,SG.GEN.PARL.ZS,5,Improving too slowly,"Improving, but the straight line is at 48.0 in 2030, against a target of 50.",2024,38,50,Improving too slowly
+Without 2020 and 2021,Albania,ALB,Women in parliament,SG.GEN.PARL.ZS,5,Improving too slowly,"Improving, but the straight line is at 45.6 in 2030, against a target of 50.",2024,35.7142857142857,50,Improving too slowly
+Without 2020 and 2021,Armenia,ARM,Primary completion rate,SE.PRM.CMPT.ZS,4,Improving too slowly,"Improving, but the straight line is at 99.97 in 2030, against a target of 100.",2024,98.213668887244,100,Improving too slowly
+Without 2020 and 2021,Azerbaijan,AZE,Primary completion rate,SE.PRM.CMPT.ZS,4,Improving too slowly,"Improving, but the straight line is at 97.5 in 2030, against a target of 100.",2024,97.2039767305857,100,Improving too slowly
+Without 2020 and 2021,Azerbaijan,AZE,Women in parliament,SG.GEN.PARL.ZS,5,Improving too slowly,"Improving, but the straight line is at 22.9 in 2030, against a target of 50.",2024,20.8,50,Improving too slowly
+Without 2020 and 2021,Belarus,BLR,Primary completion rate,SE.PRM.CMPT.ZS,4,Off track,Not improving and the 2030 target is not met.,2024,95.772858453021,100,Off track
+Without 2020 and 2021,Belarus,BLR,Women in parliament,SG.GEN.PARL.ZS,5,Improving too slowly,"Improving, but the straight line is at 38.0 in 2030, against a target of 50.",2024,33.6363636363636,50,Improving too slowly
+Without 2020 and 2021,Bosnia and Herzegovina,BIH,Women in parliament,SG.GEN.PARL.ZS,5,Off track,Not improving and the 2030 target is not met.,2024,19.047619047619,50,Off track
+Without 2020 and 2021,Georgia,GEO,Women in parliament,SG.GEN.PARL.ZS,5,Improving too slowly,"Improving, but the straight line is at 28.3 in 2030, against a target of 50.",2024,22.6666666666667,50,Improving too slowly
+Without 2020 and 2021,Kazakhstan,KAZ,Primary completion rate,SE.PRM.CMPT.ZS,4,Improving too slowly,"Improving, but the straight line is at 95.6 in 2030, against a target of 100.",2024,94.4040134083406,100,Improving too slowly
+Without 2020 and 2021,Kazakhstan,KAZ,Women in parliament,SG.GEN.PARL.ZS,5,Off track,Not improving and the 2030 target is not met.,2024,19.3877551020408,50,Off track
+Without 2020 and 2021,Kyrgyz Republic,KGZ,Primary completion rate,SE.PRM.CMPT.ZS,4,Improving too slowly,"Improving, but the straight line is at 98.8 in 2030, against a target of 100.",2024,98.275850701198,100,Improving too slowly
+Without 2020 and 2021,Kyrgyz Republic,KGZ,Women in parliament,SG.GEN.PARL.ZS,5,Off track,Not improving and the 2030 target is not met.,2024,21.1111111111111,50,Off track
+Without 2020 and 2021,Montenegro,MNE,Women in parliament,SG.GEN.PARL.ZS,5,Improving too slowly,"Improving, but the straight line is at 32.1 in 2030, against a target of 50.",2024,27.1604938271605,50,Improving too slowly
+Without 2020 and 2021,North Macedonia,MKD,Primary completion rate,SE.PRM.CMPT.ZS,4,Off track,Not improving and the 2030 target is not met.,2023,95.7642974853516,100,Off track
+Without 2020 and 2021,North Macedonia,MKD,Women in parliament,SG.GEN.PARL.ZS,5,Improving too slowly,"Improving, but the straight line is at 43.6 in 2030, against a target of 50.",2024,39.1666666666667,50,Improving too slowly
+Without 2020 and 2021,Serbia,SRB,Primary completion rate,SE.PRM.CMPT.ZS,4,Off track,Not improving and the 2030 target is not met.,2022,96.0487213134766,100,Off track
+Without 2020 and 2021,Serbia,SRB,Women in parliament,SG.GEN.PARL.ZS,5,Improving too slowly,"Improving, but the straight line is at 41.7 in 2030, against a target of 50.",2024,38,50,Improving too slowly
+Without 2020 and 2021,Tajikistan,TJK,Primary completion rate,SE.PRM.CMPT.ZS,4,Off track,Not improving and the 2030 target is not met.,2017,91.5831604003906,100,Off track
+Without 2020 and 2021,Tajikistan,TJK,Women in parliament,SG.GEN.PARL.ZS,5,Improving too slowly,"Improving, but the straight line is at 32.0 in 2030, against a target of 50.",2024,26.984126984127,50,Improving too slowly
+Without 2020 and 2021,Turkiye,TUR,Primary completion rate,SE.PRM.CMPT.ZS,4,Off track,Not improving and the 2030 target is not met.,2023,90.6154174804688,100,Off track
+Without 2020 and 2021,Turkiye,TUR,Women in parliament,SG.GEN.PARL.ZS,5,Improving too slowly,"Improving, but the straight line is at 23.2 in 2030, against a target of 50.",2024,19.8664440734558,50,Improving too slowly
+Without 2020 and 2021,Turkmenistan,TKM,Under-5 mortality rate,SH.DYN.MORT,3,Improving too slowly,"Improving, but the straight line is at 36.9 in 2030, against a target of 25.",2024,39,25,Improving too slowly
+Without 2020 and 2021,Turkmenistan,TKM,Women in parliament,SG.GEN.PARL.ZS,5,Improving too slowly,"Improving, but the straight line is at 28.4 in 2030, against a target of 50.",2024,25.6,50,Improving too slowly
+Without 2020 and 2021,Ukraine,UKR,Primary completion rate,SE.PRM.CMPT.ZS,4,Off track,Not improving and the 2030 target is not met.,2024,94.5724487304688,100,Off track
+Without 2020 and 2021,Ukraine,UKR,Women in parliament,SG.GEN.PARL.ZS,5,Improving too slowly,"Improving, but the straight line is at 27.5 in 2030, against a target of 50.",2024,21.0918114143921,50,Improving too slowly
+Without 2020 and 2021,Uzbekistan,UZB,Primary completion rate,SE.PRM.CMPT.ZS,4,Improving too slowly,"Improving, but the straight line is at 98.6 in 2030, against a target of 100.",2024,97.6889871949039,100,Improving too slowly
+Without 2020 and 2021,Uzbekistan,UZB,Women in parliament,SG.GEN.PARL.ZS,5,Improving too slowly,"Improving, but the straight line is at 47.7 in 2030, against a target of 50.",2024,38,50,Improving too slowly

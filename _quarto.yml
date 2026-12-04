@@ -1,0 +1,16 @@
+project:
+  title: "ECA SDG Development Tracker"
+  render:
+    - dashboard.qmd
+  output-dir: _site
+
+execute:
+  echo: false
+  warning: false
+  message: false
+
+format:
+  dashboard:
+    embed-resources: true
+    css: dashboard.css
+    include-after-body: dashboard-after.html

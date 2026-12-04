@@ -1,0 +1,26 @@
+# Citation metadata in Citation File Format. GitHub reads this file to show
+# a "Cite this repository" button, and Zenodo reads it when minting a DOI.
+# https://citation-file-format.github.io/
+#
+# This is also the ONLY place the ORCID survives in a Python-only project:
+# DESCRIPTION carries it for R, but pyproject.toml has no field for it.
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "ECA SDG Development Tracker"
+abstract: "Interactive dashboard analyzing SDG progress and emerging risks across the UN DCO Europe & Central Asia region"
+type: software
+version: 0.1.0
+authors:
+  - given-names: "Meltem"
+    family-names: "Odabaş"
+    email: "me@meltemodabas.net"
+    orcid: "https://orcid.org/0000-0001-6123-0676"
+license: MIT
+
+# Fill these in when there is something to point at. `date-released` belongs
+# to a release, not to the day the directory was created, so it is left unset
+# rather than stamped with a date that would quietly become a lie.
+#
+repository-code: "https://github.com/meltemod/eca-sdg-tracker"
+# date-released: YYYY-MM-DD
+# doi: 10.5281/zenodo.XXXXXXX

@@ -1,0 +1,17 @@
+<script>
+// On a small screen, mark each table that is wider than its card, so that
+// dashboard.css can show "Swipe sideways to see the whole table." above it.
+// Tables in a hidden tab have width 0, so check again when a tab is shown.
+(function() {
+  function mark() {
+    document.querySelectorAll('.card-body table').forEach(function(t) {
+      var box = t.parentElement;
+      if (!t.offsetParent) return;
+      box.classList.toggle('table-scrolls', t.scrollWidth > box.clientWidth + 4);
+    });
+  }
+  window.addEventListener('load', mark);
+  window.addEventListener('resize', mark);
+  document.addEventListener('shown.bs.tab', function() { setTimeout(mark, 50); });
+})();
+</script>

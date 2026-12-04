@@ -1,0 +1,181 @@
+iso3c,country,indicator_code,indicator_name,sdg,years_expected,years_with_value,first_year,last_year,missing_years,share_missing
+ALB,Albania,SH.DYN.MORT,Under-5 mortality rate,3,15,15,2010,2024,,0
+ARM,Armenia,SH.DYN.MORT,Under-5 mortality rate,3,15,15,2010,2024,,0
+AZE,Azerbaijan,SH.DYN.MORT,Under-5 mortality rate,3,15,15,2010,2024,,0
+BLR,Belarus,SH.DYN.MORT,Under-5 mortality rate,3,15,15,2010,2024,,0
+BIH,Bosnia and Herzegovina,SH.DYN.MORT,Under-5 mortality rate,3,15,15,2010,2024,,0
+GEO,Georgia,SH.DYN.MORT,Under-5 mortality rate,3,15,15,2010,2024,,0
+KAZ,Kazakhstan,SH.DYN.MORT,Under-5 mortality rate,3,15,15,2010,2024,,0
+XKX,Kosovo,SH.DYN.MORT,Under-5 mortality rate,3,15,15,2010,2024,,0
+KGZ,Kyrgyz Republic,SH.DYN.MORT,Under-5 mortality rate,3,15,15,2010,2024,,0
+MDA,Moldova,SH.DYN.MORT,Under-5 mortality rate,3,15,15,2010,2024,,0
+MNE,Montenegro,SH.DYN.MORT,Under-5 mortality rate,3,15,15,2010,2024,,0
+MKD,North Macedonia,SH.DYN.MORT,Under-5 mortality rate,3,15,15,2010,2024,,0
+SRB,Serbia,SH.DYN.MORT,Under-5 mortality rate,3,15,15,2010,2024,,0
+TJK,Tajikistan,SH.DYN.MORT,Under-5 mortality rate,3,15,15,2010,2024,,0
+TUR,Turkiye,SH.DYN.MORT,Under-5 mortality rate,3,15,15,2010,2024,,0
+TKM,Turkmenistan,SH.DYN.MORT,Under-5 mortality rate,3,15,15,2010,2024,,0
+UKR,Ukraine,SH.DYN.MORT,Under-5 mortality rate,3,15,15,2010,2024,,0
+UZB,Uzbekistan,SH.DYN.MORT,Under-5 mortality rate,3,15,15,2010,2024,,0
+ALB,Albania,SH.STA.MMRT,Maternal mortality ratio,3,15,14,2010,2023,2024,0.06666666666666665
+ARM,Armenia,SH.STA.MMRT,Maternal mortality ratio,3,15,14,2010,2023,2024,0.06666666666666665
+AZE,Azerbaijan,SH.STA.MMRT,Maternal mortality ratio,3,15,14,2010,2023,2024,0.06666666666666665
+BLR,Belarus,SH.STA.MMRT,Maternal mortality ratio,3,15,14,2010,2023,2024,0.06666666666666665
+BIH,Bosnia and Herzegovina,SH.STA.MMRT,Maternal mortality ratio,3,15,14,2010,2023,2024,0.06666666666666665
+GEO,Georgia,SH.STA.MMRT,Maternal mortality ratio,3,15,14,2010,2023,2024,0.06666666666666665
+KAZ,Kazakhstan,SH.STA.MMRT,Maternal mortality ratio,3,15,14,2010,2023,2024,0.06666666666666665
+XKX,Kosovo,SH.STA.MMRT,Maternal mortality ratio,3,15,0,,,"2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024",1
+KGZ,Kyrgyz Republic,SH.STA.MMRT,Maternal mortality ratio,3,15,14,2010,2023,2024,0.06666666666666665
+MDA,Moldova,SH.STA.MMRT,Maternal mortality ratio,3,15,14,2010,2023,2024,0.06666666666666665
+MNE,Montenegro,SH.STA.MMRT,Maternal mortality ratio,3,15,14,2010,2023,2024,0.06666666666666665
+MKD,North Macedonia,SH.STA.MMRT,Maternal mortality ratio,3,15,14,2010,2023,2024,0.06666666666666665
+SRB,Serbia,SH.STA.MMRT,Maternal mortality ratio,3,15,14,2010,2023,2024,0.06666666666666665
+TJK,Tajikistan,SH.STA.MMRT,Maternal mortality ratio,3,15,14,2010,2023,2024,0.06666666666666665
+TUR,Turkiye,SH.STA.MMRT,Maternal mortality ratio,3,15,14,2010,2023,2024,0.06666666666666665
+TKM,Turkmenistan,SH.STA.MMRT,Maternal mortality ratio,3,15,14,2010,2023,2024,0.06666666666666665
+UKR,Ukraine,SH.STA.MMRT,Maternal mortality ratio,3,15,14,2010,2023,2024,0.06666666666666665
+UZB,Uzbekistan,SH.STA.MMRT,Maternal mortality ratio,3,15,14,2010,2023,2024,0.06666666666666665
+ALB,Albania,SE.ENR.PRIM.FM.ZS,Gender parity index (primary enrollment),4,15,12,2010,2021,"2022, 2023, 2024",0.19999999999999996
+ARM,Armenia,SE.ENR.PRIM.FM.ZS,Gender parity index (primary enrollment),4,15,12,2010,2021,"2022, 2023, 2024",0.19999999999999996
+AZE,Azerbaijan,SE.ENR.PRIM.FM.ZS,Gender parity index (primary enrollment),4,15,12,2010,2021,"2022, 2023, 2024",0.19999999999999996
+BLR,Belarus,SE.ENR.PRIM.FM.ZS,Gender parity index (primary enrollment),4,15,12,2010,2021,"2022, 2023, 2024",0.19999999999999996
+BIH,Bosnia and Herzegovina,SE.ENR.PRIM.FM.ZS,Gender parity index (primary enrollment),4,15,0,,,"2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024",1
+GEO,Georgia,SE.ENR.PRIM.FM.ZS,Gender parity index (primary enrollment),4,15,12,2010,2021,"2022, 2023, 2024",0.19999999999999996
+KAZ,Kazakhstan,SE.ENR.PRIM.FM.ZS,Gender parity index (primary enrollment),4,15,11,2010,2020,"2021, 2022, 2023, 2024",0.2666666666666667
+XKX,Kosovo,SE.ENR.PRIM.FM.ZS,Gender parity index (primary enrollment),4,15,0,,,"2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024",1
+KGZ,Kyrgyz Republic,SE.ENR.PRIM.FM.ZS,Gender parity index (primary enrollment),4,15,12,2010,2021,"2022, 2023, 2024",0.19999999999999996
+MDA,Moldova,SE.ENR.PRIM.FM.ZS,Gender parity index (primary enrollment),4,15,8,2014,2021,"2010, 2011, 2012, 2013, 2022, 2023, 2024",0.4666666666666667
+MNE,Montenegro,SE.ENR.PRIM.FM.ZS,Gender parity index (primary enrollment),4,15,10,2010,2021,"2013, 2014, 2022, 2023, 2024",0.33333333333333337
+MKD,North Macedonia,SE.ENR.PRIM.FM.ZS,Gender parity index (primary enrollment),4,15,9,2010,2020,"2011, 2016, 2021, 2022, 2023, 2024",0.4
+SRB,Serbia,SE.ENR.PRIM.FM.ZS,Gender parity index (primary enrollment),4,15,12,2010,2021,"2022, 2023, 2024",0.19999999999999996
+TJK,Tajikistan,SE.ENR.PRIM.FM.ZS,Gender parity index (primary enrollment),4,15,8,2010,2017,"2018, 2019, 2020, 2021, 2022, 2023, 2024",0.4666666666666667
+TUR,Turkiye,SE.ENR.PRIM.FM.ZS,Gender parity index (primary enrollment),4,15,11,2010,2020,"2021, 2022, 2023, 2024",0.2666666666666667
+TKM,Turkmenistan,SE.ENR.PRIM.FM.ZS,Gender parity index (primary enrollment),4,15,2,2019,2020,"2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2021, 2022, 2023, 2024",0.8666666666666667
+UKR,Ukraine,SE.ENR.PRIM.FM.ZS,Gender parity index (primary enrollment),4,15,5,2010,2014,"2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024",0.6666666666666667
+UZB,Uzbekistan,SE.ENR.PRIM.FM.ZS,Gender parity index (primary enrollment),4,15,12,2010,2021,"2022, 2023, 2024",0.19999999999999996
+ALB,Albania,SE.PRM.CMPT.ZS,Primary completion rate,4,15,15,2010,2024,,0
+ARM,Armenia,SE.PRM.CMPT.ZS,Primary completion rate,4,15,14,2010,2024,2013,0.06666666666666665
+AZE,Azerbaijan,SE.PRM.CMPT.ZS,Primary completion rate,4,15,15,2010,2024,,0
+BLR,Belarus,SE.PRM.CMPT.ZS,Primary completion rate,4,15,15,2010,2024,,0
+BIH,Bosnia and Herzegovina,SE.PRM.CMPT.ZS,Primary completion rate,4,15,14,2010,2023,2024,0.06666666666666665
+GEO,Georgia,SE.PRM.CMPT.ZS,Primary completion rate,4,15,14,2010,2024,2011,0.06666666666666665
+KAZ,Kazakhstan,SE.PRM.CMPT.ZS,Primary completion rate,4,15,15,2010,2024,,0
+XKX,Kosovo,SE.PRM.CMPT.ZS,Primary completion rate,4,15,0,,,"2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024",1
+KGZ,Kyrgyz Republic,SE.PRM.CMPT.ZS,Primary completion rate,4,15,15,2010,2024,,0
+MDA,Moldova,SE.PRM.CMPT.ZS,Primary completion rate,4,15,15,2010,2024,,0
+MNE,Montenegro,SE.PRM.CMPT.ZS,Primary completion rate,4,15,11,2011,2023,"2010, 2013, 2014, 2024",0.2666666666666667
+MKD,North Macedonia,SE.PRM.CMPT.ZS,Primary completion rate,4,15,10,2013,2023,"2010, 2011, 2012, 2016, 2024",0.33333333333333337
+SRB,Serbia,SE.PRM.CMPT.ZS,Primary completion rate,4,15,13,2010,2022,"2023, 2024",0.1333333333333333
+TJK,Tajikistan,SE.PRM.CMPT.ZS,Primary completion rate,4,15,7,2010,2017,"2013, 2018, 2019, 2020, 2021, 2022, 2023, 2024",0.5333333333333333
+TUR,Turkiye,SE.PRM.CMPT.ZS,Primary completion rate,4,15,11,2013,2023,"2010, 2011, 2012, 2024",0.2666666666666667
+TKM,Turkmenistan,SE.PRM.CMPT.ZS,Primary completion rate,4,15,4,2021,2024,"2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020",0.7333333333333334
+UKR,Ukraine,SE.PRM.CMPT.ZS,Primary completion rate,4,15,14,2010,2024,2022,0.06666666666666665
+UZB,Uzbekistan,SE.PRM.CMPT.ZS,Primary completion rate,4,15,15,2010,2024,,0
+ALB,Albania,SG.GEN.PARL.ZS,Women in parliament,5,15,15,2010,2024,,0
+ARM,Armenia,SG.GEN.PARL.ZS,Women in parliament,5,15,15,2010,2024,,0
+AZE,Azerbaijan,SG.GEN.PARL.ZS,Women in parliament,5,15,15,2010,2024,,0
+BLR,Belarus,SG.GEN.PARL.ZS,Women in parliament,5,15,15,2010,2024,,0
+BIH,Bosnia and Herzegovina,SG.GEN.PARL.ZS,Women in parliament,5,15,15,2010,2024,,0
+GEO,Georgia,SG.GEN.PARL.ZS,Women in parliament,5,15,15,2010,2024,,0
+KAZ,Kazakhstan,SG.GEN.PARL.ZS,Women in parliament,5,15,15,2010,2024,,0
+XKX,Kosovo,SG.GEN.PARL.ZS,Women in parliament,5,15,0,,,"2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024",1
+KGZ,Kyrgyz Republic,SG.GEN.PARL.ZS,Women in parliament,5,15,15,2010,2024,,0
+MDA,Moldova,SG.GEN.PARL.ZS,Women in parliament,5,15,15,2010,2024,,0
+MNE,Montenegro,SG.GEN.PARL.ZS,Women in parliament,5,15,15,2010,2024,,0
+MKD,North Macedonia,SG.GEN.PARL.ZS,Women in parliament,5,15,15,2010,2024,,0
+SRB,Serbia,SG.GEN.PARL.ZS,Women in parliament,5,15,15,2010,2024,,0
+TJK,Tajikistan,SG.GEN.PARL.ZS,Women in parliament,5,15,15,2010,2024,,0
+TUR,Turkiye,SG.GEN.PARL.ZS,Women in parliament,5,15,15,2010,2024,,0
+TKM,Turkmenistan,SG.GEN.PARL.ZS,Women in parliament,5,15,15,2010,2024,,0
+UKR,Ukraine,SG.GEN.PARL.ZS,Women in parliament,5,15,15,2010,2024,,0
+UZB,Uzbekistan,SG.GEN.PARL.ZS,Women in parliament,5,15,15,2010,2024,,0
+ALB,Albania,SP.ADO.TFRT,Adolescent fertility rate,5,15,15,2010,2024,,0
+ARM,Armenia,SP.ADO.TFRT,Adolescent fertility rate,5,15,15,2010,2024,,0
+AZE,Azerbaijan,SP.ADO.TFRT,Adolescent fertility rate,5,15,15,2010,2024,,0
+BLR,Belarus,SP.ADO.TFRT,Adolescent fertility rate,5,15,15,2010,2024,,0
+BIH,Bosnia and Herzegovina,SP.ADO.TFRT,Adolescent fertility rate,5,15,15,2010,2024,,0
+GEO,Georgia,SP.ADO.TFRT,Adolescent fertility rate,5,15,15,2010,2024,,0
+KAZ,Kazakhstan,SP.ADO.TFRT,Adolescent fertility rate,5,15,15,2010,2024,,0
+XKX,Kosovo,SP.ADO.TFRT,Adolescent fertility rate,5,15,15,2010,2024,,0
+KGZ,Kyrgyz Republic,SP.ADO.TFRT,Adolescent fertility rate,5,15,15,2010,2024,,0
+MDA,Moldova,SP.ADO.TFRT,Adolescent fertility rate,5,15,15,2010,2024,,0
+MNE,Montenegro,SP.ADO.TFRT,Adolescent fertility rate,5,15,15,2010,2024,,0
+MKD,North Macedonia,SP.ADO.TFRT,Adolescent fertility rate,5,15,15,2010,2024,,0
+SRB,Serbia,SP.ADO.TFRT,Adolescent fertility rate,5,15,15,2010,2024,,0
+TJK,Tajikistan,SP.ADO.TFRT,Adolescent fertility rate,5,15,15,2010,2024,,0
+TUR,Turkiye,SP.ADO.TFRT,Adolescent fertility rate,5,15,15,2010,2024,,0
+TKM,Turkmenistan,SP.ADO.TFRT,Adolescent fertility rate,5,15,15,2010,2024,,0
+UKR,Ukraine,SP.ADO.TFRT,Adolescent fertility rate,5,15,15,2010,2024,,0
+UZB,Uzbekistan,SP.ADO.TFRT,Adolescent fertility rate,5,15,15,2010,2024,,0
+ALB,Albania,NY.GDP.PCAP.KD.ZG,GDP per capita growth,8,15,15,2010,2024,,0
+ARM,Armenia,NY.GDP.PCAP.KD.ZG,GDP per capita growth,8,15,15,2010,2024,,0
+AZE,Azerbaijan,NY.GDP.PCAP.KD.ZG,GDP per capita growth,8,15,15,2010,2024,,0
+BLR,Belarus,NY.GDP.PCAP.KD.ZG,GDP per capita growth,8,15,15,2010,2024,,0
+BIH,Bosnia and Herzegovina,NY.GDP.PCAP.KD.ZG,GDP per capita growth,8,15,15,2010,2024,,0
+GEO,Georgia,NY.GDP.PCAP.KD.ZG,GDP per capita growth,8,15,15,2010,2024,,0
+KAZ,Kazakhstan,NY.GDP.PCAP.KD.ZG,GDP per capita growth,8,15,15,2010,2024,,0
+XKX,Kosovo,NY.GDP.PCAP.KD.ZG,GDP per capita growth,8,15,15,2010,2024,,0
+KGZ,Kyrgyz Republic,NY.GDP.PCAP.KD.ZG,GDP per capita growth,8,15,15,2010,2024,,0
+MDA,Moldova,NY.GDP.PCAP.KD.ZG,GDP per capita growth,8,15,15,2010,2024,,0
+MNE,Montenegro,NY.GDP.PCAP.KD.ZG,GDP per capita growth,8,15,15,2010,2024,,0
+MKD,North Macedonia,NY.GDP.PCAP.KD.ZG,GDP per capita growth,8,15,15,2010,2024,,0
+SRB,Serbia,NY.GDP.PCAP.KD.ZG,GDP per capita growth,8,15,15,2010,2024,,0
+TJK,Tajikistan,NY.GDP.PCAP.KD.ZG,GDP per capita growth,8,15,15,2010,2024,,0
+TUR,Turkiye,NY.GDP.PCAP.KD.ZG,GDP per capita growth,8,15,15,2010,2024,,0
+TKM,Turkmenistan,NY.GDP.PCAP.KD.ZG,GDP per capita growth,8,15,15,2010,2024,,0
+UKR,Ukraine,NY.GDP.PCAP.KD.ZG,GDP per capita growth,8,15,15,2010,2024,,0
+UZB,Uzbekistan,NY.GDP.PCAP.KD.ZG,GDP per capita growth,8,15,15,2010,2024,,0
+ALB,Albania,SL.UEM.1524.ZS,Youth unemployment rate,8,15,15,2010,2024,,0
+ARM,Armenia,SL.UEM.1524.ZS,Youth unemployment rate,8,15,15,2010,2024,,0
+AZE,Azerbaijan,SL.UEM.1524.ZS,Youth unemployment rate,8,15,15,2010,2024,,0
+BLR,Belarus,SL.UEM.1524.ZS,Youth unemployment rate,8,15,15,2010,2024,,0
+BIH,Bosnia and Herzegovina,SL.UEM.1524.ZS,Youth unemployment rate,8,15,15,2010,2024,,0
+GEO,Georgia,SL.UEM.1524.ZS,Youth unemployment rate,8,15,15,2010,2024,,0
+KAZ,Kazakhstan,SL.UEM.1524.ZS,Youth unemployment rate,8,15,15,2010,2024,,0
+XKX,Kosovo,SL.UEM.1524.ZS,Youth unemployment rate,8,15,0,,,"2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024",1
+KGZ,Kyrgyz Republic,SL.UEM.1524.ZS,Youth unemployment rate,8,15,15,2010,2024,,0
+MDA,Moldova,SL.UEM.1524.ZS,Youth unemployment rate,8,15,15,2010,2024,,0
+MNE,Montenegro,SL.UEM.1524.ZS,Youth unemployment rate,8,15,15,2010,2024,,0
+MKD,North Macedonia,SL.UEM.1524.ZS,Youth unemployment rate,8,15,15,2010,2024,,0
+SRB,Serbia,SL.UEM.1524.ZS,Youth unemployment rate,8,15,15,2010,2024,,0
+TJK,Tajikistan,SL.UEM.1524.ZS,Youth unemployment rate,8,15,15,2010,2024,,0
+TUR,Turkiye,SL.UEM.1524.ZS,Youth unemployment rate,8,15,15,2010,2024,,0
+TKM,Turkmenistan,SL.UEM.1524.ZS,Youth unemployment rate,8,15,15,2010,2024,,0
+UKR,Ukraine,SL.UEM.1524.ZS,Youth unemployment rate,8,15,12,2010,2021,"2022, 2023, 2024",0.19999999999999996
+UZB,Uzbekistan,SL.UEM.1524.ZS,Youth unemployment rate,8,15,15,2010,2024,,0
+ALB,Albania,SI.DST.FRST.20,Income share held by lowest 20%,10,15,8,2012,2020,"2010, 2011, 2013, 2021, 2022, 2023, 2024",0.4666666666666667
+ARM,Armenia,SI.DST.FRST.20,Income share held by lowest 20%,10,15,15,2010,2024,,0
+AZE,Azerbaijan,SI.DST.FRST.20,Income share held by lowest 20%,10,15,0,,,"2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024",1
+BLR,Belarus,SI.DST.FRST.20,Income share held by lowest 20%,10,15,11,2010,2020,"2021, 2022, 2023, 2024",0.2666666666666667
+BIH,Bosnia and Herzegovina,SI.DST.FRST.20,Income share held by lowest 20%,10,15,3,2011,2021,"2010, 2012, 2013, 2014, 2016, 2017, 2018, 2019, 2020, 2022, 2023, 2024",0.8
+GEO,Georgia,SI.DST.FRST.20,Income share held by lowest 20%,10,15,15,2010,2024,,0
+KAZ,Kazakhstan,SI.DST.FRST.20,Income share held by lowest 20%,10,15,12,2010,2021,"2022, 2023, 2024",0.19999999999999996
+XKX,Kosovo,SI.DST.FRST.20,Income share held by lowest 20%,10,15,13,2010,2022,"2023, 2024",0.1333333333333333
+KGZ,Kyrgyz Republic,SI.DST.FRST.20,Income share held by lowest 20%,10,15,15,2010,2024,,0
+MDA,Moldova,SI.DST.FRST.20,Income share held by lowest 20%,10,15,15,2010,2024,,0
+MNE,Montenegro,SI.DST.FRST.20,Income share held by lowest 20%,10,15,12,2010,2021,"2022, 2023, 2024",0.19999999999999996
+MKD,North Macedonia,SI.DST.FRST.20,Income share held by lowest 20%,10,15,10,2010,2019,"2020, 2021, 2022, 2023, 2024",0.33333333333333337
+SRB,Serbia,SI.DST.FRST.20,Income share held by lowest 20%,10,15,13,2010,2023,"2011, 2024",0.1333333333333333
+TJK,Tajikistan,SI.DST.FRST.20,Income share held by lowest 20%,10,15,5,2015,2024,"2010, 2011, 2012, 2013, 2014, 2016, 2017, 2018, 2019, 2020",0.6666666666666667
+TUR,Turkiye,SI.DST.FRST.20,Income share held by lowest 20%,10,15,14,2010,2023,2024,0.06666666666666665
+TKM,Turkmenistan,SI.DST.FRST.20,Income share held by lowest 20%,10,15,0,,,"2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024",1
+UKR,Ukraine,SI.DST.FRST.20,Income share held by lowest 20%,10,15,11,2010,2020,"2021, 2022, 2023, 2024",0.2666666666666667
+UZB,Uzbekistan,SI.DST.FRST.20,Income share held by lowest 20%,10,15,4,2021,2024,"2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020",0.7333333333333334
+ALB,Albania,SI.POV.GINI,Gini index,10,15,8,2012,2020,"2010, 2011, 2013, 2021, 2022, 2023, 2024",0.4666666666666667
+ARM,Armenia,SI.POV.GINI,Gini index,10,15,15,2010,2024,,0
+AZE,Azerbaijan,SI.POV.GINI,Gini index,10,15,0,,,"2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024",1
+BLR,Belarus,SI.POV.GINI,Gini index,10,15,11,2010,2020,"2021, 2022, 2023, 2024",0.2666666666666667
+BIH,Bosnia and Herzegovina,SI.POV.GINI,Gini index,10,15,3,2011,2021,"2010, 2012, 2013, 2014, 2016, 2017, 2018, 2019, 2020, 2022, 2023, 2024",0.8
+GEO,Georgia,SI.POV.GINI,Gini index,10,15,15,2010,2024,,0
+KAZ,Kazakhstan,SI.POV.GINI,Gini index,10,15,12,2010,2021,"2022, 2023, 2024",0.19999999999999996
+XKX,Kosovo,SI.POV.GINI,Gini index,10,15,13,2010,2022,"2023, 2024",0.1333333333333333
+KGZ,Kyrgyz Republic,SI.POV.GINI,Gini index,10,15,15,2010,2024,,0
+MDA,Moldova,SI.POV.GINI,Gini index,10,15,15,2010,2024,,0
+MNE,Montenegro,SI.POV.GINI,Gini index,10,15,12,2010,2021,"2022, 2023, 2024",0.19999999999999996
+MKD,North Macedonia,SI.POV.GINI,Gini index,10,15,10,2010,2019,"2020, 2021, 2022, 2023, 2024",0.33333333333333337
+SRB,Serbia,SI.POV.GINI,Gini index,10,15,13,2010,2023,"2011, 2024",0.1333333333333333
+TJK,Tajikistan,SI.POV.GINI,Gini index,10,15,5,2015,2024,"2010, 2011, 2012, 2013, 2014, 2016, 2017, 2018, 2019, 2020",0.6666666666666667
+TUR,Turkiye,SI.POV.GINI,Gini index,10,15,14,2010,2023,2024,0.06666666666666665
+TKM,Turkmenistan,SI.POV.GINI,Gini index,10,15,0,,,"2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024",1
+UKR,Ukraine,SI.POV.GINI,Gini index,10,15,11,2010,2020,"2021, 2022, 2023, 2024",0.2666666666666667
+UZB,Uzbekistan,SI.POV.GINI,Gini index,10,15,4,2021,2024,"2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020",0.7333333333333334

@@ -1,0 +1,72 @@
+/* Styles for dashboard.qmd. Most rules apply only on small screens, where
+   Quarto stacks the cards and gives each chart a default height of 400px. */
+
+/* Quarto does not apply the height of a row with tabs, so the trend charts
+   were only 400px tall. Set the height of the card with the tabs here. */
+.card.tabset {
+  min-height: 720px;
+}
+
+/* Quarto gives every row of a scrolling page the height of the tallest row,
+   which left large empty spaces under the short cards in the methodology tab.
+   Size each row to its content there, and keep lines of text readable. */
+#methodology-and-data > .bslib-grid {
+  grid-template-rows: none !important;
+  grid-auto-rows: auto !important;
+}
+#methodology-and-data .card-body > p,
+#methodology-and-data .card-body > ul {
+  max-width: 110ch;
+}
+
+/* A note that only shows on small screens, e.g., "Swipe sideways". */
+.mobile-only {
+  display: none;
+}
+
+@media (max-width: 767.98px) {
+  .mobile-only {
+    display: block;
+    font-size: 0.8rem;
+    color: #555555;
+    margin-bottom: 0.25rem;
+  }
+
+  /* Charts wrapped by min_width() in R/widgets.R set --mobile-h. */
+  .mobile-h {
+    height: var(--mobile-h) !important;
+  }
+  .mobile-h .html-widget {
+    height: 100% !important;
+  }
+
+  /* Smaller tables, so that more columns fit. Wide tables scroll sideways. */
+  .card-body table {
+    font-size: 0.75rem;
+  }
+
+  /* Smaller tabs, so that several fit on one line. */
+  .nav-tabs .nav-link {
+    padding: 0.2rem 0.45rem;
+    font-size: 0.8rem;
+  }
+
+  /* Smaller value boxes. */
+  .bslib-value-box .value-box-value {
+    font-size: 1.8rem;
+  }
+  .bslib-value-box .value-box-showcase svg {
+    max-height: 2.5rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* Set by dashboard-after.html on tables wider than their card. */
+  .table-scrolls::before {
+    content: "Swipe sideways to see the whole table.";
+    display: block;
+    font-size: 0.8rem;
+    color: #555555;
+    margin-bottom: 0.25rem;
+  }
+}

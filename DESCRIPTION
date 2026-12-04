@@ -1,0 +1,29 @@
+Package: eca.sdg.tracker
+Type: Project
+Title: ECA SDG Development Tracker
+Version: 0.1.0
+Authors@R:
+    person("Meltem", "Odabaş", , "me@meltemodabas.net", role = c("aut", "cre"),
+           comment = c(ORCID = "0000-0001-6123-0676"))
+Encoding: UTF-8
+Description: Interactive dashboard analyzing SDG progress and emerging risks
+    across the UN DCO Europe and Central Asia region. renv uses snapshot type
+    "explicit", so renv.lock records exactly the packages declared here.
+Depends:
+    R (>= 4.6)
+Imports:
+    tidyverse,
+    cluster,
+    wbstats,
+    plotly,
+    here,
+    patchwork,
+    ragg,
+    yaml,
+    scales,
+    countrycode,
+    quarto,
+    bslib,
+    htmlwidgets,
+    htmltools,
+    jsonlite
