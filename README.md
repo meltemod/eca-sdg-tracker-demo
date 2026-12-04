@@ -2,7 +2,7 @@
 
 This project is an interactive dashboard about progress on the Sustainable Development Goals (SDGs) in 18 countries. The countries are the ones covered by the UN Development Coordination Office (DCO) for Europe and Central Asia. The data come from the World Bank World Development Indicators (WDI) and cover 2010 to 2024.
 
-The data scripts and the dashboard are written. The dashboard is not published on GitHub Pages yet.
+The dashboard is published at https://meltemod.github.io/eca-sdg-tracker-demo/dashboard.html
 
 ## What the dashboard shows
 
